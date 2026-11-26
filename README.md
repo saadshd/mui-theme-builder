@@ -20,6 +20,7 @@ Customize palette, typography, and shape — preview live, export production-rea
 - Per-color reset buttons, recently used colors
 - **Reorderable color roles** — drag any of the 6 semantic color accordions to rearrange them; order is saved to localStorage
 - **Generate palette from brand color** — pick a single hex (or use the color picker) to instantly generate all 6 semantic roles using color theory; contrastText is always WCAG-safe
+- **Palette from an image**: in the generate popover, choose, drop or paste an image to extract its dominant colors and use one as the brand color. The image is read in your browser and never uploaded
 - **Color harmony panel** — derives complementary, analogous, triadic, and split-complementary palettes from your primary color; apply any suggestion with one click
 - **WCAG contrast badge** on each semantic color — shows the contrast ratio between `main` and `contrastText`, colored green (AA/AAA pass), amber, or red; includes a one-click fix button to set the highest-contrast text color automatically
 - **WCAG accessibility report** — full modal listing every foreground/background pair (semantic colors, their light and dark shades, and text-on-background combinations) scored with AA and AAA chips; per-row fix buttons and a "Fix all" button auto-correct failing pairs without creating circular conflicts
@@ -37,6 +38,7 @@ Customize palette, typography, and shape — preview live, export production-rea
 - Live font preview panel — shows heading and body fonts side by side when both are set
 - **Font pairing suggestions** — chips under each font field suggest complementary heading and body fonts; one click applies them
 - **System font stack presets** — System UI, Serif, Mono, and Humanist chips apply a font stack with no network request
+- **Fluid typography**: every variant has a "Fluid size" switch that replaces the fixed size with min and max sliders and generates a `clamp()` value that scales with the screen; "Make headings fluid" converts h1 to h6 in one click. The preview frames (Mobile, Tablet, Desktop) each get their own size. Figma and Design Tokens exports use the maximum size and keep the `clamp()` in the token description
 - **Type scale ruler** — all 13 variants stacked at their real size with your own sample text; click a row to jump to its controls
 
 ### Shape & Spacing
@@ -91,6 +93,9 @@ Customize palette, typography, and shape — preview live, export production-rea
 - **Tips popover** — the help icon in the toolbar lists quick tips for getting the most out of the builder, and links to the guides
 - **Guides**: [MUI color palette generator](https://mui-theme-builder.vercel.app/mui-color-palette-generator/) explains how to get a full palette from one brand color, and [How to create a custom MUI theme](https://mui-theme-builder.vercel.app/guides/custom-mui-theme/) walks through `createTheme` step by step with code
 - **Token coverage report**: the checklist button next to the token search compares your theme with the MUI defaults and shows how many tokens you have customised, per group (Palette, Typography, Shape, Layout), with each token's default and current value; click a row to jump to it. Breakpoints, shadows and per-component radius are now searchable tokens too
+- **MUI docs link**: the book icon next to the token search opens the official MUI docs page for the editor tab you are on (Palette, Typography, Shape or Layout) in a new tab. Token search results and the token coverage report also have a small book icon on every token that opens its docs page
+- **Token descriptions**: hover or focus any row in the token search results or the token coverage report for a plain-language explanation of what that token affects (for example, what `borderRadius` changes)
+- **Overrides tab**: a fifth editor tab sets the default props MUI applies to every instance of Button (variant, disable elevation or ripple), TextField (variant), AppBar (color, elevation, position), Card (elevation), Chip (variant, size), Dialog (backdrop blur), Tooltip (placement, arrow, enter delay), Table (density) and Alert (variant). Values equal to the MUI default are left out of the export, and each component has its own reset
 - **Command palette** — `Ctrl+K` opens a searchable palette to jump to any editor section, switch device/preview mode, load a saved theme, or trigger any action
 - **Keyboard shortcuts** — press `?` to open the shortcuts panel; highlights include:
   - `D` — toggle dark/light mode
